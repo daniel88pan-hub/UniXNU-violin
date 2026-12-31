@@ -1,0 +1,21 @@
+--- a/bsd/kern/kern_sysctl.c
++++ b/bsd/kern/kern_sysctl.c
+@@ -2338,10 +2338,15 @@
+ 		uint32_t cryptex_vfs_disable = 0;
+ 		bool did_clear = false;
++		static uint64_t violin_cryptex_dyld_flags_cleared;
+ 		(void)PE_parse_boot_argn("cryptex-vfs-disable", &cryptex_vfs_disable,
+ 		    sizeof(cryptex_vfs_disable));
+-		dyld_flags = violin_cryptex_filter_dyld_flags(
+-		    proc_getpid(req->p), true, dyld_flags,
+-		    cryptex_vfs_disable != 0, &did_clear);
++		/* soc 09 never included ViolinCryptexVfsLogic.h in this TU nor
++		 * defined the counter; inline its bit-3 filter (PID 1 only). */
++		if (cryptex_vfs_disable == 0 && proc_getpid(req->p) == 1 &&
++		    (dyld_flags & (1ULL << 3)) != 0) {
++			dyld_flags &= ~(1ULL << 3);
++			did_clear = true;
++		}
+ 		if (did_clear) {
+ 			os_atomic_inc(&violin_cryptex_dyld_flags_cleared, relaxed);
+ 		}

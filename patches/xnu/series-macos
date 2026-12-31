@@ -15,3 +15,4 @@ os:patches/xnu-12377/macos-target-kernel.patch
 05-violin-arm64e-47bit-ttbr0.patch
 06-violin-darwin26-lockdown-mode-public-sysctl.patch
 07-violin-4k-kstack-amfi-alignment.patch
+08-violin-cryptex-sysctl-fix.patch
