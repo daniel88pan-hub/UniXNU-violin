@@ -1,9 +1,14 @@
 --- a/iokit/Kernel/IOWorkLoop.cpp
 +++ b/iokit/Kernel/IOWorkLoop.cpp
-@@ -706,6 +706,15 @@
+@@ -706,11 +706,20 @@
  		result = false;
  	} else if (IOEventSource::kActive & inEventSource->flags) {
  		result = true;
+ #if __has_feature(ptrauth_member_function_pointer_type_discrimination)
+ 	} else if (OSDynamicCast(IOInterruptEventSource, inEventSource) ||
+ 	    inEventSource->metaCast("AppleUSBRequestCompleter")) {
+ 		result = true;
+ #endif
 +#if defined(HAS_APPLE_PAC) && \
 +	__has_feature(ptrauth_member_function_pointer_type_discrimination)
 +	} else if (OSDynamicCast(IOCommandGate, inEventSource) != nullptr) {
@@ -16,7 +21,7 @@
  	} else if (controlG) {
  		void *  ptr1;
  		void *  ptr2;
-@@ -716,6 +725,7 @@
+@@ -721,6 +730,7 @@
  		if (ptr1 == ptr2) {
  			result = false;
  		}
@@ -43,7 +48,7 @@
 +#endif
  
  #if PM_VARS_SUPPORT
- 		IOPMprot * prot = new IOPMprot;
+ 	IOPMprot * prot = new IOPMprot;
 --- a/iokit/Kernel/IOPMrootDomain.cpp
 +++ b/iokit/Kernel/IOPMrootDomain.cpp
 @@ -10872,10 +10872,15 @@
@@ -52,7 +57,7 @@
  
 +#if defined(HAS_APPLE_PAC) && \
 +	__has_feature(ptrauth_member_function_pointer_type_discrimination)
-+			(void)baseFunc;
++				(void)baseFunc;
 +#else
  			if (baseFunc ==
  			    OSMemberFunctionCast(void *, node, &IOService::systemWillShutdown)) {
