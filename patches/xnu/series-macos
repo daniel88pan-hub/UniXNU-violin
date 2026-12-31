@@ -8,6 +8,7 @@ arch:../../../patches/xnu-12377/darwin26-syscalls.patch
 arch:../../../patches/xnu-12377/darwin26-kpi.patch
 arch:../../../patches/xnu-12377/darwin26-shared-region.patch
 os:patches/xnu-12377/macos-target-kernel.patch
+os:patches/xnu-12377/macos-machine-config.patch
 01-violin-ramoops-console-psci.patch
 02-violin-arm64e-iig-ptrauth-cast.patch
 03-violin-stage5-6-smp-ufs-hooks.patch
