@@ -1,14 +1,18 @@
 # Device XNU patch series for violin macOS.
-# Same as series, plus the one OS patch that defines the macOS-target
+# Same as series, plus the OS patches that define the macOS-target
 # symbols (MAP_32BIT, compressor_is_thrashing, VM_*_SWAP_*) which
-# XNU_TARGET_OS_OSX code references on the embedded/small-VA layout.
+# XNU_TARGET_OS_OSX code references on the embedded/small-VA layout,
+# and the macOS Darwin 26 KPI names the macOS kexts bind to
+# (Linux #20: all 14 stubbed prelink names live in macos-darwin26-kpi).
 # Order follows profiles/os/macos-27.3-26C5035r/patches/xnu/series:
-# darwin26 patches first, then macos-target-kernel, then device patches.
+# darwin26 patches first, then macos-target-kernel/machine-config/
+# macos-darwin26-kpi, then device patches.
 arch:../../../patches/xnu-12377/darwin26-syscalls.patch
 arch:../../../patches/xnu-12377/darwin26-kpi.patch
 arch:../../../patches/xnu-12377/darwin26-shared-region.patch
 os:patches/xnu-12377/macos-target-kernel.patch
 os:patches/xnu-12377/macos-machine-config.patch
+os:patches/xnu-12377/macos-darwin26-kpi.patch
 01-violin-ramoops-console-psci.patch
 02-violin-arm64e-iig-ptrauth-cast.patch
 03-violin-stage5-6-smp-ufs-hooks.patch
