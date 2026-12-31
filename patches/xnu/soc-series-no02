@@ -1,0 +1,10 @@
+# XRING O1 soc series without 02: arch aff2 patch already sets MAX_CPUS=16.
+soc:patches/xnu/01-xring-o1-smp-mpidr-mask.patch
+soc:patches/xnu/03-xring-o1-thread-policy-rt-fix.patch
+soc:patches/xnu/04-xring-o1-timebase-24mhz.patch
+soc:patches/xnu/05-xring-o1-pmap-wc-and-sh-inner.patch
+soc:patches/xnu/06-xring-o1-bcm2837-perf.patch
+soc:patches/xnu/07-xring-o1-sched-x925.patch
+soc:patches/xnu/08-xring-o1-subr-log-oslog-race.patch
+soc:patches/xnu/09-xring-o1-cryptex-vfs-shared-region.patch
+soc:patches/xnu/10-xring-o1-hvg-sysctl-bt.patch
