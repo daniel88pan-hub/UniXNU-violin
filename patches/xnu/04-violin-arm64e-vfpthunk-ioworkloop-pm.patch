@@ -48,7 +48,7 @@
 +#endif
  
  #if PM_VARS_SUPPORT
-	 				IOPMprot * prot = new IOPMprot;
+ 		IOPMprot * prot = new IOPMprot;
 --- a/iokit/Kernel/IOPMrootDomain.cpp
 +++ b/iokit/Kernel/IOPMrootDomain.cpp
 @@ -10872,10 +10872,15 @@
