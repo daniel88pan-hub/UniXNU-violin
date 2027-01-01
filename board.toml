@@ -45,6 +45,10 @@ DEVICE_MODEL = "violin"
 # Stock boot_a/boot_b partitions are 100,663,296 bytes (96 MiB), Android v4.
 max_image_bytes = 100663296
 
+[bootimg.image]
+ramdisk_compression = "uefi-chunks"
+
+
 [payload]
 volume = "VIOLINESP"
 size_mib = 96
@@ -116,3 +120,7 @@ patch_series = ["arch:patches/xnu/series", "device:patches/xnu/soc-series-no02",
 [os_overrides."macos-27.3-26C5035r".payload.adt]
 chip_id = "6050"
 root_match_volume_uuid = "84581E99-85BE-4957-AC53-2947E887B3E4"
+
+[os_overrides."macos-27.3-26C5035r".payload]
+size_mib = 160
+
