@@ -47,6 +47,8 @@ max_image_bytes = 100663296
 
 [bootimg.image]
 ramdisk_compression = "uefi-chunks"
+kernel_compression = "none"
+append_dtb = false
 
 
 [payload]
